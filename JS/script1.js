@@ -42,7 +42,7 @@ app.delete('/', function(req,res){
   var ingredient = req.body;
   // ingredients.pop(ingredient);
 
-  for (x = ingredients.length;x > 0;x--) {
+  for (var x = ingredients.length; x > 0; x--) {
     // var y = /;
     if (ingredient.text == ingredients[x].text) {
       ingredients.splice(x,1);
@@ -55,10 +55,31 @@ app.delete('/', function(req,res){
 });
 
 app.put('/:ingredientId', function(req, res) {
+  var ingredientId = req.params.ingredientId;
+  var text = req.body.text;
 
-  var ingredientId = request.params.ingredientId;
-  var text = request.body.text;
+  if (!text || text === "") {
+    res.status(500).send({
+      error: "You must enter a text"
+    });
+  } else {
+    var objectFound = false;
+    for (var i = 0; i < ingredients.length; i++) {
+      var ing = ingredients[i];
 
+      if (ing.id === ingredientId) {
+        ingredients[i].text = text;
+        objectFound = true;
+        break;
+      }
+    }
+
+    if (!objectFound) {
+      res.status(500).send({error: "Id not found!"});
+    } else {
+      res.send(ingredients);
+    }
+  }
 });
 
 app.get('/skate', function(req, res) {

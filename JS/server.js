@@ -9,7 +9,6 @@ app.use(bodyParser.urlencoded({
   extended: false
 }));
 // *******************  Variables **************
-var languages = ['python', 'c++', 'sql'];
 var ingredients = [{
     "id": "43243",
     "text": "pie"
@@ -21,7 +20,6 @@ var ingredients = [{
 ];
 // ******************  GET  ***********************************
 app.get("/ingredients", function(req, res) {
-  var ingredient = req.body;
   res.status("200").send(ingredients);
 });
 // *****************  POST ************************************
@@ -37,7 +35,6 @@ app.post('/ingredients', function(req, res) {
 // *****************  PUT ************************************
 
 app.put('/ingredients/:ingredientId', function(req, res) {
-  var ingredientId = req.param.ingredientId;
   var text = req.body.text;
 
   if (!text || text === "") {
